@@ -32,6 +32,11 @@
   .exportbar button { background:var(--acc); color:#14100c; border:0; border-radius:8px; padding:9px 16px;
     font-family:system-ui,sans-serif; font-weight:600; cursor:pointer; margin-right:8px; }
   .exportbar span { color:var(--dim); font-size:.85rem; font-family:system-ui,sans-serif; }
+  .submitbar { position:sticky; bottom:0; z-index:6; background:#241a10; border-top:1px solid var(--acc);
+    padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  .submitbar button { background:var(--acc); color:#14100c; border:0; border-radius:8px; padding:12px 20px;
+    font-family:system-ui,sans-serif; font-weight:700; font-size:1rem; cursor:pointer; }
+  .submitbar span { color:var(--dim); font-size:.82rem; font-family:system-ui,sans-serif; }
   footer { color:var(--dim); font-size:.85rem; margin-top:40px; border-top:1px solid var(--line); padding-top:14px; }
   .gu { font-size:1.05em; }
 </style>
@@ -46,99 +51,150 @@ Census: <b>3,973 bare digits</b> across all 1,430 Angs. Audio: Bhagat Jaswant Si
 “Listener heard” = the IndicConformer model decoding the clip; the owner's ear is the final judge.</p>
 
 <div class="exportbar">
-  <button id="copyNotes" type="button">Copy all my notes</button>
-  <button id="dlNotes" type="button">Download notes (.md)</button>
+  <button class="submitNotes" type="button">Submit my notes</button>
+  <button class="dlNotes" type="button">Download (.md)</button>
   <span id="noteStatus">Type what is actually said — and why — in the box under any case. Notes save on this device automatically.</span>
 </div>
 
 <h2>The grammar in three rules</h2>
 <div class="rule"><b>1 · Position → ordinal.</b> When the number says <i>which one in a sequence</i> — which Guru
 (ਮਹਲਾ, ਮਃ, ਮਹਲੁ, ਮਹਲੇ), which ਘਰੁ, which section — it is sung as an ordinal: ਪਹਿਲਾ, ਦੂਜਾ, ਤੀਜਾ, ਚੌਥਾ, <b>ਪੰਜਵਾ</b>…
-After ਮਹਲੇ it takes the oblique form (ਚਉਥੇ). Baal Updesh's own lesson titles do the same: ਪਾਠ ਦੂਜਾ, ਪਾਠ ਤੀਜਾ, ਪਾਠ ਪੰਜਵਾਂ.</div>
+After ਮਹਲੇ it takes the oblique form (ਚਉਥੇ). Baal Updesh's own lesson titles do the same: ਪਾਠ ਦੂਜਾ, ਪਾਠ ਤੀਜਾ, ਪਾਠ ਪੰਜਵਾਂ.
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="1 · Position → ordinal." placeholder="Type exactly what you hear…"></textarea>
+</div>
 <div class="rule"><b>2 · Count → cardinal.</b> When the number <i>counts compositions</i> — the tuk-count nouns
 ਛਕਾ/ਛਕੇ, ਤਿਪਦਾ/ਤਿਪਦੇ, ਦੁਪਦਾ, ਇਕਤੁਕਾ/ਇਕਤੁਕੇ, ਦੁਤੁਕੇ, ਚਉਪਦੇ, ਪੰਚਪਦੇ, and ਮਾਲਾ — it is sung as a cardinal:
-ਇੱਕ, ਦੋ, ਤੀਨ, ਚਾਰ… Singular nouns only ever take ੧; plural nouns never take ੧ — the corpus has no exceptions.</div>
+ਇੱਕ, ਦੋ, ਤੀਨ, ਚਾਰ… Singular nouns only ever take ੧; plural nouns never take ੧ — the corpus has no exceptions.
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="2 · Count → cardinal." placeholder="Type exactly what you hear…"></textarea>
+</div>
 <div class="rule"><b>3 · Twice, or not at all.</b> A spelled ordinal followed by its digit twin is sung twice
 (ਪਹਿਲਾ ੧ → “ਪਹਿਲਾ ਪਹਿਲਾ”). But a digit after ਕੇ, when the ordinal is already spelled out before ਕੇ
-(ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧), is a set-number that is <i>not sung at all</i>.</div>
+(ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧), is a set-number that is <i>not sung at all</i>.
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="3 · Twice, or not at all." placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <h2>A · Ordinals — position in a sequence</h2>
 
 <div class="card"><div class="written">ਗਉੜੀ ਮਹਲਾ ੫</div>
 <p class="meta">Ang 196, line 38 · the baseline case</p>
 <p class="sung">Sung: ਮਹਲਾ <b>ਪੰਜਵਾ</b> (panjwa — ordinal, not cardinal ਪੰਜ)<span class="chip owner">owner-verified</span></p>
-<audio controls preload="none" src="clips/mahala-5.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/mahala-5.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਗਉੜੀ ਮਹਲਾ ੫" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧</div>
 <p class="meta">Ang 14, line 2 · spelled ordinal + digit twin</p>
 <p class="sung">Sung: “ਮਹਲਾ <b>ਪਹਿਲਾ ਪਹਿਲਾ</b>” — the twin digit repeats the ordinal<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਸਲੋਕੁ ਮਰਦਾਨਾ ੧</div>
 <p class="meta">Ang 553, line 9</p>
 <p class="sung">Sung: ਮਰਦਾਨਾ <b>ਪਹਿਲਾ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mardana-1.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/mardana-1.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਸਲੋਕੁ ਮਰਦਾਨਾ ੧" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ</div>
 <p class="meta">Ang 642, line 15 · digit straight after ਮਹਲੇ</p>
 <p class="sung">Sung: ਮਹਲੇ <b>ਚਉਥੇ</b> — oblique ordinal after oblique ਮਹਲੇ<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mahale-4.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/mahale-4.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩</div>
 <p class="meta">Ang 1333, line 31 · the ੫ is a subscript marker on ਮਹਲਾ; the bare ੩ is the shabad number</p>
 <p class="sung">Sung: ਮਹਲਾ ਪੰਜਵਾ <b>ਤੀਜਾ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਮਾਰੂ ਸੋਲਹੇ ੩</div>
 <p class="meta">Ang 1052, line 16 · the only ਸੋਲਹੇ + digit in the Granth</p>
 <p class="sung">Listener hears <b>ਤੀਜਾ</b> (ordinal) twice — the third Solhe set, a position, not a count.
 Note: ਸੋਲਹੇ can never take ੧ here — “ਸੋਲਹਾ ਇੱਕ” is never seen.<span class="chip open">ear-check pending</span></p>
-<audio controls preload="none" src="clips/solhe-3.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/solhe-3.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਮਾਰੂ ਸੋਲਹੇ ੩" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨</div>
 <p class="meta">Ang 338, lines 6 &amp; 21 · raag section numbers above ੯</p>
 <p class="sung">Listener leans ordinal: <b>ਗਿਆਰਵਾਂ / ਬਾਰਵਾਂ</b><span class="chip open">ear-check pending</span></p>
 <audio controls preload="none" src="clips/gauri-11.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/gauri-12.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/gauri-12.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <h2>B · Cardinals — counting compositions</h2>
 
 <div class="card"><div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫</div>
 <p class="meta">Ang 479, line 7</p>
 <p class="sung">Sung: ਪੰਚਪਦੇ <b>ਨੌ</b> — cardinal, heard clearly<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/panchpade-9.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/panchpade-9.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨</div>
 <p class="meta">Ang 377, line 25 · (ਤਿਪਦਾ singular takes ਇੱਕ; ਤਿਪਦੇ plural takes ਦੋ/ਤੀਨ/ਚਾਰ)</p>
 <p class="sung">Sung: ਤਿਪਦੇ <b>ਦੋ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/tippade-2.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/tippade-2.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧</div>
 <p class="meta">Ang 481, line 44 · three count nouns in one title</p>
 <p class="sung">Sung: ਤਿਪਦੇ <b>ਅੱਠ</b> · ਦੁਤੁਕੇ <b>ਸੱਤ</b> · ਇਕਤੁਕਾ <b>ਇੱਕ</b> — all cardinals<span class="chip heard">heard in audio (ਅੱਠ)</span></p>
-<audio controls preload="none" src="clips/kabir-mix.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/kabir-mix.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯</div>
 <p class="meta">Ang 390, line 35</p>
 <p class="sung">Sung: ਦੁਤੁਕੇ <b>ਨੌ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/dutke-9.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/dutke-9.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪</div>
 <p class="meta">Ang 323, line 30 · the number counts the chaupade themselves</p>
 <p class="sung">Sung: ਚਉਪਦੇ <b>ਚੌਦਾਂ</b> (cardinal 14)<span class="chip heard">listener-leaning</span></p>
-<audio controls preload="none" src="clips/chaupade-14.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/chaupade-14.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਗਉੜੀ ਮਾਲਾ ੫</div>
 <p class="meta">Ang 216, line 17</p>
 <p class="sung">Sung: ਮਾਲਾ <b>ਪੰਜ</b> — cardinal, not ਪੰਜਵਾ<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mala-5.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/mala-5.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਗਉੜੀ ਮਾਲਾ ੫" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">…॥੮॥੬॥ ਛਕਾ ੧ &nbsp;·&nbsp; …॥੨॥੧੨॥ ਛਕੇ ੨</div>
 <p class="meta">Ang 1311, line 29 · Ang 530, line 30 · line-end tags, spoken fast — the owner's rule governs:
 ਛਕਾ (singular) = <b>ਇੱਕ</b>, ਛਕੇ (plural) = <b>ਦੋ</b></p>
 <p class="sung">Sung: ਛਕਾ <b>ਇੱਕ</b> · ਛਕੇ <b>ਦੋ</b><span class="chip owner">owner rule</span></p>
 <audio controls preload="none" src="clips/chhaka-1.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/chhake-2.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/chhake-2.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="…॥੮॥੬॥ ਛਕਾ ੧ &nbsp;·&nbsp; …॥੨॥੧੨॥ ਛਕੇ ੨" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <h2>C · Not sung — set-numbers after ਕੇ</h2>
 
@@ -146,12 +202,18 @@ Note: ਸੋਲਹੇ can never take ੧ here — “ਸੋਲਹਾ ਇੱਕ�
 <p class="meta">Ang 1389, line 14 · Ang 1406, line 27 · the ordinal is already spelled before ਕੇ</p>
 <p class="sung">Sung: “…ਪਹਿਲੇ ਕੇ” / “…ਪੰਜਵੇ ਕੇ” — <b>nothing follows ਕੇ</b>; the digit is a written set-number only<span class="chip heard">heard in audio ×2</span></p>
 <audio controls preload="none" src="clips/savaiye-ke-1.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <div class="card"><div class="written">ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭</div>
 <p class="meta">Ang 344, line 27</p>
 <p class="sung">Sung: “…ਕਬੀਰ ਜੀਉ ਕੇ” — <b>the ੭ is not sung</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/vaar-ke-7.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/vaar-ke-7.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <h2>D · Still open</h2>
 
@@ -160,7 +222,10 @@ Note: ਸੋਲਹੇ can never take ੧ here — “ਸੋਲਹਾ ਇੱਕ�
 shabad's own number — the pipeline treats it as an ordinal (ਤੀਜਾ / ਦੂਜਾ) meanwhile</p>
 <p class="sung">Listener output is garbled on both; a number-like sound does follow ਕੇ in Ang 368<span class="chip open">ear-check needed</span></p>
 <audio controls preload="none" src="clips/ghar-ke-3.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/ghar-ke-2.mp3?v=2"></audio></div>
+<audio controls preload="none" src="clips/ghar-ke-2.mp3?v=2"></audio>
+<span class="notelabel">Your verdict — what is actually said here, and why:</span>
+<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨" placeholder="Type exactly what you hear…"></textarea>
+</div>
 
 <footer>
 Method: every bare digit in the SGGS text (3,973) was classified by the word before it; each class was then
@@ -172,66 +237,56 @@ verse markers ॥੧॥…॥੨੦॥ never sung (18,331×), subscript digits (
 Started 2026-11-27 · will grow into its own project.
 </footer>
 </main>
+<div class="submitbar">
+  <button class="submitNotes" type="button">Submit my notes</button>
+  <span>Writes are saved on this device. Submit copies them — paste in chat to me.</span>
+</div>
 <script>
 (function () {
   var KEY = 'ecnote:';
-  function caseName(card) {
-    var w = card.querySelector('.written') || card.querySelector('b');
-    return w ? w.textContent.trim() : 'case';
-  }
-  document.querySelectorAll('.card, .rule').forEach(function (card) {
-    var name = caseName(card);
-    var label = document.createElement('span');
-    label.className = 'notelabel';
-    label.textContent = 'Your note — what is said here, and why:';
-    var ta = document.createElement('textarea');
-    ta.className = 'note';
-    ta.placeholder = 'Type exactly what you hear…';
-    ta.value = localStorage.getItem(KEY + name) || '';
+  var areas = Array.prototype.slice.call(document.querySelectorAll('textarea.note'));
+  var status = document.getElementById('noteStatus');
+  function setStatus(msg) { if (status) status.textContent = msg; }
+  areas.forEach(function (ta) {
+    ta.value = localStorage.getItem(KEY + ta.dataset.name) || '';
     ta.addEventListener('input', function () {
-      localStorage.setItem(KEY + name, ta.value);
-      setStatus('Saved.');
+      localStorage.setItem(KEY + ta.dataset.name, ta.value);
+      setStatus('Saved on this device.');
     });
-    card.appendChild(label);
-    card.appendChild(ta);
   });
   function collect() {
     var out = [];
-    document.querySelectorAll('.card, .rule').forEach(function (card) {
-      var name = caseName(card);
-      var v = (localStorage.getItem(KEY + name) || '').trim();
-      if (v) out.push('## ' + name + '\n' + v);
+    areas.forEach(function (ta) {
+      var v = (ta.value || '').trim();
+      if (v) out.push('## ' + ta.dataset.name + '\n' + v);
     });
     return out.join('\n\n');
   }
-  function setStatus(msg) {
-    var el = document.getElementById('noteStatus');
-    if (el) el.textContent = msg;
-  }
-  document.getElementById('copyNotes').addEventListener('click', function () {
+  function submit() {
     var text = collect();
-    if (!text) { setStatus('No notes yet — type in a box under any case first.'); return; }
-    function done() { setStatus('Notes copied — paste them to me in chat and I will refine the page.'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-    } else { fallback(); }
+    if (!text) { setStatus('Nothing to submit yet — type your verdict in any box first.'); return; }
+    function done() { setStatus('Copied ✓ — now paste it in your chat with me and I will refine the page.'); }
     function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { setStatus('Copy failed — use Download instead.'); }
-      ta.remove();
+      var tmp = document.createElement('textarea');
+      tmp.value = text; document.body.appendChild(tmp); tmp.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { setStatus('Copy failed — use Download instead.'); }
+      tmp.remove();
     }
-  });
-  document.getElementById('dlNotes').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  function download() {
     var text = collect();
-    if (!text) { setStatus('No notes yet — type in a box under any case first.'); return; }
+    if (!text) { setStatus('Nothing to download yet — type your verdict in any box first.'); return; }
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['# Title-number edge cases — my notes\n\n' + text], { type: 'text/markdown' }));
-    a.download = 'edge-case-notes.md';
-    a.click();
-    URL.revokeObjectURL(a.href);
+    a.download = 'edge-case-notes.md'; a.click(); URL.revokeObjectURL(a.href);
     setStatus('Notes downloaded.');
-  });
+  }
+  document.querySelectorAll('.submitNotes').forEach(function (b) { b.addEventListener('click', submit); });
+  document.querySelectorAll('.dlNotes').forEach(function (b) { b.addEventListener('click', download); });
 })();
 </script>
 </body>

@@ -34,7 +34,8 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:16px 18px;margin:0 0 14px}
   .written{font-size:23px;line-height:1.4}
-  .written sub{font-size:14px;color:var(--warn)}
+  .written sub{font-size:14px;color:var(--warn);vertical-align:-0.34em}
+  sub{vertical-align:-0.25em}
   .meta{color:var(--faint);font-size:13px;margin:2px 0 8px}
   .meta a{color:var(--accent);text-decoration:none}
   .sung{font-size:17px;margin:6px 0}
@@ -104,10 +105,11 @@ sequence), a count (how many), or just a written label?</p>
 <tr><td>ਘਰੁ + digit</td><td>ਘਰੁ ੧</td><td>ਘਰੁ <b>ਪਹਿਲਾ</b></td><td>Position — which ਘਰੁ</td></tr>
 <tr><td>ਘਰੁ + digit + ਕੇ + digit</td><td>ਘਰੁ ੬ ਕੇ ੩</td><td><b>ਛੇਵੇਂ</b> ਕੇ <b>ਤਿੰਨ</b></td><td>Oblique, then a count</td></tr>
 <tr><td>ਗਉੜੀ / ਪੂਰਬੀ + digit</td><td>ਗਉੜੀ ੧੧</td><td><b>ਗਿਆਰਵੀਂ</b></td><td>Feminine ordinal</td></tr>
-<tr><td>Count-word + digit<br><span style="color:var(--faint)">ਛਕਾ ਛਕੇ ਤਿਪਦੇ ਦੁਤੁਕੇ ਪੰਚਪਦੇ ਚਉਪਦੇ ਮਾਲਾ</span></td><td>ਪੰਚਪਦੇ ੯</td><td><b>ਨੌ</b></td><td>Count — how many follow</td></tr>
+<tr><td>Count-word + digit<br><span style="color:var(--faint)">ਛਕਾ ਛਕੇ ਤਿਪਦੇ ਦੁਤੁਕੇ ਪੰਚਪਦੇ ਚਉਪਦੇ</span></td><td>ਪੰਚਪਦੇ ੯</td><td><b>ਨੌ</b></td><td>Count — how many follow</td></tr>
+<tr><td>ਮਾਲਾ + digit</td><td>ਗਉੜੀ ਮਾਲਾ ੫</td><td><b>ਪੰਜਵਾ</b></td><td>Position — which garland in the series (owner’s ear verdict; NOT a count)</td></tr>
 <tr><td>Author + ਜੀਉ ਕੇ + digit</td><td>ਕਬੀਰ ਜੀਉ ਕੇ ੭</td><td>ਕੇ <b>ਸੱਤ</b></td><td>Count — spoken</td></tr>
 <tr><td>Spelled oblique + ਕੇ + digit</td><td>ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧</td><td><span style="color:#d98c8c">(silent)</span></td><td>Set label — not spoken</td></tr>
-<tr><td>Subscript digit</td><td>ਮਹਲਾ₅ · ਗਉੜੀ₂</td><td><span style="color:#d98c8c">(silent)</span></td><td>Print marker only</td></tr>
+<tr><td>Subscript digit</td><td>ਮਹਲਾ<sub>੫</sub> · ਗਉੜੀ<sub>੨</sub></td><td><span style="color:#d98c8c">(silent)</span></td><td>Print marker only</td></tr>
 <tr><td>Verse markers ॥ ੧ ॥</td><td>॥੧॥</td><td><span style="color:#d98c8c">(silent)</span></td><td>Written structure</td></tr>
 <tr><td>ੴ</td><td>ੴ</td><td><b>ਇਕ ਓਅੰਕਾਰ</b></td><td>A symbol, spoken in full</td></tr>
 </table>
@@ -141,7 +143,7 @@ in) and ਮਰਦਾਨਾ. For the 9th, the Vishraam Pothi’s own pronunciatio
   <div class="sung">Sung: ਗਉੜੀ ਮਹਲਾ <b>ਪੰਜਵਾ</b> · <i>Gauri Mahalla Panjwa</i></div>
   <p class="why">ਮਹਲਾ ੫ = the Fifth Guru. The owner’s rule, confirmed on this very line: ੫ after ਮਹਲਾ is
   <b>ਪੰਜਵਾ</b> (panjwa), never ਪੰਜ.</p>
-  <audio controls preload="none" src="clips/mahala-5.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/mahala-5.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਗਉੜੀ ਮਹਲਾ ੫" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -154,7 +156,7 @@ in) and ਮਰਦਾਨਾ. For the 9th, the Vishraam Pothi’s own pronunciatio
   <div class="meta">Ang 553, line 2 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=553&line=1" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
   <div class="sung">Sung: ਸਲੋਕੁ ਮਰਦਾਨਾ <b>ਪਹਿਲਾ</b> · <i>Salok Mardana Pehla</i></div>
   <p class="why">Bhai Mardana Ji’s saloks are numbered by position too — the first Mardana salok set.</p>
-  <audio controls preload="none" src="clips/mardana-1.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/mardana-1.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਸਲੋਕੁ ਮਰਦਾਨਾ ੧" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -174,7 +176,7 @@ oblique (ਸੰਬੰਧ) form — and the ordinal bends with them: ਮਹਲਾ
   <p class="why">The owner’s explanation: this is a ਵਾਰ which <b>belongs to</b> Mahalla Chautha Ji — “the Vaar
   of Mahalla Chautha” — so ਮਹਲਾ is written in its oblique form ਮਹਲੇ, and the digit is sung with the matching
   oblique ordinal <b>ਚਉਥੇ</b>.</p>
-  <audio controls preload="none" src="clips/mahale-4.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/mahale-4.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -189,8 +191,8 @@ oblique (ਸੰਬੰਧ) form — and the ordinal bends with them: ਮਹਲਾ
   <p class="why">Two different jobs in one title, in the owner’s words: the ਘਰੁ number before ਕੇ bends oblique
   (<b>ਛੇਵੇਂ</b>, <b>ਸੋਲ੍ਹਵੇਂ</b>), and the number after ਕੇ is a <b>count</b> — how many shabads stand in that
   ਘਰੁ — so it is a plain cardinal: <b>ਤਿੰਨ</b>, <b>ਦੋ</b>.</p>
-  <audio controls preload="none" src="clips/ghar-ke-3.mp3?v=4"></audio>
-  <audio controls preload="none" src="clips/ghar-ke-2.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/ghar-ke-3.mp3?v=5"></audio>
+  <audio controls preload="none" src="clips/ghar-ke-2.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -208,7 +210,7 @@ sung — the word is simply said twice.</p>
   <div class="sung">Sung: ਮਹਲਾ ਪਹਿਲਾ <b>ਪਹਿਲਾ</b> ਘਰੁ <b>ਪਹਿਲਾ</b> · <i>Mahalla Pehla Pehla, Gharu Pehla</i></div>
   <p class="why">Listen: “ਪਹਿਲਾ” comes twice for ਮਹਲਾ, and ਘਰੁ ੧ is sung ਪਹਿਲਾ as well. (The clip now runs to
   the end of ਘਰੁ ਪਹਿਲਾ.)</p>
-  <audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -227,8 +229,8 @@ Gauri is numbered, the ordinal takes its feminine form: the -ਵਾਂ (kanna) o
   <div class="sung">Sung: ਗਉੜੀ <b>ਗਿਆਰਵੀਂ</b> · ਗਉੜੀ <b>ਬਾਰਵੀਂ</b> · <i>Gauri Gyaarvin · Gauri Baarvin</i></div>
   <p class="why">The owner’s verdict: “These are female because Gauri is feminine — Gauri Gyaarvin, Gauri
   Baarvin.” The same holds for ਪੂਰਬੀ (Gauri Purbi), the only other feminine name that takes a number.</p>
-  <audio controls preload="none" src="clips/gauri-11.mp3?v=4"></audio>
-  <audio controls preload="none" src="clips/gauri-12.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/gauri-11.mp3?v=5"></audio>
+  <audio controls preload="none" src="clips/gauri-12.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -239,17 +241,17 @@ Gauri is numbered, the ordinal takes its feminine form: the -ਵਾਂ (kanna) o
 
 <h2 id="count"><span class="n">§5</span>Counting the compositions — cardinals</h2>
 <p class="secnote">Some title words name a <b>shape</b> of composition — ਤਿਪਦੇ (three-pada), ਦੁਤੁਕੇ (two-tuk),
-ਪੰਚਪਦੇ (five-pada), ਚਉਪਦੇ (four-pada), ਛਕਾ (a six-stanza set), ਮਾਲਾ (a “garland” section). The digit after
+ਪੰਚਪਦੇ (five-pada), ਚਉਪਦੇ (four-pada), ਛਕਾ (a six-stanza set). The digit after
 them is a <b>count</b> (ਗਿਣਤੀ): it tells you how many compositions of that shape follow — so it is sung as a
 plain cardinal: ਇੱਕ ਦੋ ਤੀਨ ਚਾਰ ਪੰਜ … Cardinals do not change for gender. The owner’s number-agreement rule:
-the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ takes ਦੋ, ਤੀਨ, …</p>
+the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ takes ਦੋ, ਤੀਨ, … One look-alike is <b>not</b> a count: <b>ਮਾਲਾ</b> — its number is a position (ਪੰਜਵਾ), settled by the owner’s ear; its card closes this section.</p>
 <div class="card">
   <div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫</div>
   <div class="meta">Ang 479, line 7 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=479&line=6" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
   <div class="sung">Sung: ਪੰਚਪਦੇ <b>ਨੌ</b> ਦੁਤੁਕੇ <b>ਪੰਜ</b> · <i>Panchpade Nau, Dutuke Panj</i></div>
   <p class="why">The owner’s explanation: “Panchpade 9 means there will be a total of 9 panchpadas in the
   following text — and Dutuke Panj means the same thing.” Both digits are counts.</p>
-  <audio controls preload="none" src="clips/panchpade-9.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/panchpade-9.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -262,7 +264,7 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
   <div class="meta">Ang 377, line 25 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=377&line=24" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
   <div class="sung">Sung: ਤਿਪਦੇ <b>ਦੋ</b> · <i>Tippade Do</i></div>
   <p class="why">Same count rule: two ਤਿਪਦੇ follow.</p>
-  <audio controls preload="none" src="clips/tippade-2.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/tippade-2.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -275,7 +277,7 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
   <div class="meta">Ang 481, line 44 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=481&line=43" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
   <div class="sung">Sung: ਤਿਪਦੇ <b>ਅੱਠ</b> ਦੁਤੁਕੇ <b>ਸੱਤ</b> ਇਕਤੁਕਾ <b>ਇੱਕ</b> · <i>Tippade Ath, Dutuke Satt, Iktuka Ikk</i></div>
   <p class="why">Three counts in one title, all cardinals. Note ਇਕਤੁਕਾ is singular — and takes only ਇੱਕ.</p>
-  <audio controls preload="none" src="clips/kabir-mix.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/kabir-mix.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -288,7 +290,7 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
   <div class="meta">Ang 390, line 35 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=390&line=34" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
   <div class="sung">Sung: ਦੁਤੁਕੇ <b>ਨੌ</b> · <i>Dutuke Nau</i></div>
   <p class="why">Same count rule.</p>
-  <audio controls preload="none" src="clips/dutke-9.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/dutke-9.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -303,7 +305,7 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
   <p class="why">A count above nine works the same way: fourteen chaupade follow. This is the Vishraam
   Pothi’s own teaching example for its master rule (§8): at this very title it writes
   “<b>ਚੌਦਾਂ ਉਚਾਰੋ, ਕਿਉਂ ਜੋ ਅੱਗੇ ੧੪ ਚਉਪਦੇ ਹਨ</b>” — “say Chaudan, because ahead there are 14 chaupade.”</p>
-  <audio controls preload="none" src="clips/chaupade-14.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/chaupade-14.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -314,9 +316,9 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
 <div class="card">
   <div class="written">ਗਉੜੀ ਮਾਲਾ ੫</div>
   <div class="meta">Ang 216, line 17 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=216&line=16" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
-  <div class="sung">Sung: ਮਾਲਾ <b>ਪੰਜ</b> · <i>Mala Panj</i></div>
-  <p class="why">ਮਾਲਾ (the “garland” grouping) counts too — five here, so <b>ਪੰਜ</b>, the cardinal, not ਪੰਜਵਾ.</p>
-  <audio controls preload="none" src="clips/mala-5.mp3?v=4"></audio>
+  <div class="sung">Sung: ਮਾਲਾ <b>ਪੰਜਵਾ</b> · <i>Mala Panjwa</i></div>
+  <p class="why">ਮਾਲਾ (the “garland” grouping) looks like a count-word but is <b>not</b> one: the number gives the garland’s <b>position</b> in its series — the fifth garland, ਪੰਜਵਾ. Settled by the owner’s ear (second pass, 2026-11-27): “This is Maala panjvan, not panj” — and the speech model’s decode of this clip said ਪੰਜਵਾ all along. This is the only ਮਾਲਾ + digit title in the Granth.</p>
+  <audio controls preload="none" src="clips/mala-5.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਗਉੜੀ ਮਾਲਾ ੫" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -330,8 +332,8 @@ the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ tak
   <div class="sung">Sung: ਛਕਾ <b>ਇੱਕ</b> · ਛਕੇ <b>ਦੋ</b> · <i>Chhaka Ikk · Chhake Do</i></div>
   <p class="why">These tags sit at the <b>end</b> of a shabad and label its set. Singular ਛਕਾ → ਇੱਕ only;
   plural ਛਕੇ → ਦੋ, ਤੀਨ … — the owner’s singular/plural rule.</p>
-  <audio controls preload="none" src="clips/chhaka-1.mp3?v=4"></audio>
-  <audio controls preload="none" src="clips/chhake-2.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/chhaka-1.mp3?v=5"></audio>
+  <audio controls preload="none" src="clips/chhake-2.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="…॥੮॥੬॥ ਛਕਾ ੧  ·  …॥੨॥੧੨॥ ਛਕੇ ੨" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -353,7 +355,7 @@ cardinal.</p>
   <p class="why">The owner caught this one: “It is sung, you missed it — Kabir Jio Ke <b>Satt</b>.” Re-checked:
   ਸੱਤ is clearly there, just before the next line begins. The clip now includes the start of the following
   line so the count is easy to hear.</p>
-  <audio controls preload="none" src="clips/vaar-ke-7.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/vaar-ke-7.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -370,8 +372,8 @@ cardinal.</p>
   Vishraam Pothi says it outright in its note at this title: “<b>੧ ਨ ਬੋਲੋ</b>” — “do not say the 1” (and the
   same “੨ ਨ ਬੋਲੋ” for the second set). Both clips now include the following line, so the silence can be
   judged directly.</p>
-  <audio controls preload="none" src="clips/savaiye-ke-1.mp3?v=4"></audio>
-  <audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/savaiye-ke-1.mp3?v=5"></audio>
+  <audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -389,7 +391,7 @@ cardinal.</p>
   Ikk”) — and the one ਸੋਲਹੇ + digit in the whole Granth is this ੩. The Vishraam Pothi settles it in its note
   at this very Ang: “<b>੩ ਨੂੰ ਤੀਜਾ ਪੜ੍ਹੋ</b>” — “read the 3 as Teeja.” The Maru Solhe are Mahalla Teeja’s bani,
   so ਤੀਜਾ names the Guru — a position, like ਮਹਲਾ.</p>
-  <audio controls preload="none" src="clips/solhe-3.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/solhe-3.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਮਾਰੂ ਸੋਲਹੇ ੩" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>
@@ -419,7 +421,7 @@ spelled oblique ordinal before ਕੇ (§6).</p>
   an annotation about the shabad, not part of the spoken title at all — and the title is read with the ੩
   that stands at the right side: <b>ਤੀਜਾ</b>, exactly as the audio has it. (This page first claimed “ਮਹਲਾ
   ਪੰਜਵਾ ਤੀਜਾ” — wrong on ਪੰਜਵਾ; three separate listens hear no ਪੰਜਵਾ.)</p>
-  <audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=4"></audio>
+  <audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=5"></audio>
   <div class="tlabel">Your verdict — what is actually said here, and why:</div>
   <textarea data-name="ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩" placeholder="Type your verdict…"></textarea>
   <div class="tlabel">Second pass:</div>

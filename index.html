@@ -239,7 +239,7 @@ Started 2026-11-27 · will grow into its own project.
 </main>
 <div class="submitbar">
   <button class="submitNotes" type="button">Submit my notes</button>
-  <span>Writes are saved on this device. Submit copies them — paste in chat to me.</span>
+  <span>Writes are saved on this device. Submit files them into the project repo — I read them from there.</span>
 </div>
 <script>
 (function () {
@@ -270,20 +270,37 @@ Started 2026-11-27 · will grow into its own project.
     });
     return out.join('\n\n');
   }
+  function payload() {
+    var verdicts = [];
+    areas.forEach(function (ta) {
+      var v = (ta.value || '').trim();
+      if (!v) return;
+      var box = ta.closest('.card, .rule');
+      var pageText = '';
+      if (box) {
+        var clone = box.cloneNode(true);
+        clone.querySelectorAll('textarea, .notelabel, audio').forEach(function (el) { el.remove(); });
+        pageText = clone.textContent.replace(/\s+/g, ' ').trim();
+      }
+      verdicts.push({ 'case': ta.dataset.name, 'page_says': pageText, 'verdict': v });
+    });
+    return { 'submitted_from': 'gurbani-edge-cases page', 'verdicts': verdicts };
+  }
   function submit() {
-    var text = collect();
-    if (!text) { setStatus('Nothing to submit yet — type your verdict in any box first.'); return; }
-    function done() { setStatus('Copied ✓ — now paste it in your chat with me and I will refine the page.'); }
-    function fallback() {
-      var tmp = document.createElement('textarea');
-      tmp.value = text; document.body.appendChild(tmp); tmp.select();
-      try { document.execCommand('copy'); done(); }
-      catch (e) { setStatus('Copy failed — use Download instead.'); }
-      tmp.remove();
+    var p = payload();
+    if (!p.verdicts.length) { setStatus('Nothing to submit yet — type your verdict in any box first.'); return; }
+    var readable = p.verdicts.map(function (x) {
+      return '## ' + x['case'] + '\n[What the page says] ' + x.page_says + '\n[My verdict] ' + x.verdict;
+    }).join('\n\n');
+    var body = readable + '\n\n---\n```json\n' + JSON.stringify(p, null, 2) + '\n```';
+    var url = 'https://github.com/KaramOfficial/gurbani-edge-cases/issues/new?title=' +
+      encodeURIComponent('Edge-case verdicts') + '&body=' + encodeURIComponent(body);
+    if (url.length > 7000) {
+      setStatus('Too long for the GitHub route — use Download (.md) and send me the file.');
+      return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
+    window.open(url, '_blank');
+    setStatus('Opening GitHub — tap "Submit new issue" there, and I will read your verdicts straight from the repo.');
   }
   function download() {
     var text = collect();

@@ -258,7 +258,15 @@ Started 2026-11-27 · will grow into its own project.
     var out = [];
     areas.forEach(function (ta) {
       var v = (ta.value || '').trim();
-      if (v) out.push('## ' + ta.dataset.name + '\n' + v);
+      if (!v) return;
+      var box = ta.closest('.card, .rule');
+      var pageText = '';
+      if (box) {
+        var clone = box.cloneNode(true);
+        clone.querySelectorAll('textarea, .notelabel, audio').forEach(function (el) { el.remove(); });
+        pageText = clone.textContent.replace(/\s+/g, ' ').trim();
+      }
+      out.push('## ' + ta.dataset.name + '\n[What the page says] ' + pageText + '\n[My verdict] ' + v);
     });
     return out.join('\n\n');
   }

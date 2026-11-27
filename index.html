@@ -1,318 +1,453 @@
 <!DOCTYPE html>
-<html lang="pa">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Title Numbers in Sri Guru Granth Sahib — Edge Cases</title>
+<title>Title Digits in Gurbani — How Every Number Is Sung</title>
 <style>
-  :root { --bg:#14100c; --card:#1f1811; --line:#3a2d1d; --ink:#f2e7d5; --dim:#b8a888; --acc:#e8930c; --ok:#7fb069; --warn:#e0c341; --open:#e07a5f; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,'Noto Serif Gurmukhi',serif; line-height:1.55; }
-  main { max-width:860px; margin:0 auto; padding:28px 18px 60px; }
-  h1 { font-size:1.65rem; margin:0 0 6px; }
-  h2 { font-size:1.2rem; margin:34px 0 10px; color:var(--acc); }
-  p.lede { color:var(--dim); margin:0 0 8px; }
-  .rule { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:10px 0; }
-  .rule b { color:var(--acc); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
-  .written { font-size:1.45rem; margin:2px 0 4px; }
-  .meta { color:var(--dim); font-size:.88rem; margin:2px 0; }
-  .sung { margin:6px 0; }
-  .sung b { color:var(--acc); }
-  .chip { display:inline-block; font-size:.72rem; padding:2px 9px; border-radius:20px; border:1px solid var(--line); margin-left:8px; vertical-align:middle; font-family:system-ui,sans-serif; }
-  .chip.owner { color:var(--ok); border-color:var(--ok); }
-  .chip.heard { color:#9ecfff; border-color:#9ecfff; }
-  .chip.open { color:var(--open); border-color:var(--open); }
-  audio { width:100%; margin-top:8px; height:36px; }
-  textarea.note { width:100%; margin-top:10px; min-height:64px; background:#171008; color:var(--ink);
-    border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:inherit; font-size:.95rem; resize:vertical; }
-  textarea.note:focus { outline:2px solid var(--acc); }
-  .notelabel { display:block; margin-top:10px; color:var(--dim); font-size:.82rem; font-family:system-ui,sans-serif; }
-  .exportbar { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; border-bottom:1px solid var(--line); margin-bottom:6px; }
-  .exportbar button { background:var(--acc); color:#14100c; border:0; border-radius:8px; padding:9px 16px;
-    font-family:system-ui,sans-serif; font-weight:600; cursor:pointer; margin-right:8px; }
-  .exportbar span { color:var(--dim); font-size:.85rem; font-family:system-ui,sans-serif; }
-  .submitbar { position:sticky; bottom:0; z-index:6; background:#241a10; border-top:1px solid var(--acc);
-    padding:12px 16px; display:flex; align-items:center; gap:12px; }
-  .submitbar button { background:var(--acc); color:#14100c; border:0; border-radius:8px; padding:12px 20px;
-    font-family:system-ui,sans-serif; font-weight:700; font-size:1rem; cursor:pointer; }
-  .submitbar span { color:var(--dim); font-size:.82rem; font-family:system-ui,sans-serif; }
-  footer { color:var(--dim); font-size:.85rem; margin-top:40px; border-top:1px solid var(--line); padding-top:14px; }
-  .gu { font-size:1.05em; }
+  :root{
+    --bg:#14100c; --panel:#1e1811; --panel2:#262019; --line:#3a2f21;
+    --ink:#f0e7da; --dim:#bfae97; --faint:#8d7c66;
+    --accent:#e8a33d; --accent2:#7fb069; --warn:#e0e0e0;
+    --owner:#2f5d3a; --audio:#5d4a2f; --open:#5d2f2f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 120px}
+  header{padding:34px 0 8px;text-align:center}
+  h1{font-size:27px;margin:0 0 6px;font-weight:normal;letter-spacing:.3px}
+  h1 .gu{color:var(--accent)}
+  .sub{color:var(--dim);font-size:15px;max-width:640px;margin:0 auto}
+  nav{position:sticky;top:0;z-index:5;background:rgba(20,16,12,.94);
+    padding:10px 0;border-bottom:1px solid var(--line);margin:18px -18px 0;
+    display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  nav a{color:var(--dim);text-decoration:none;font-size:13px;border:1px solid var(--line);
+    border-radius:20px;padding:3px 11px}
+  nav a:hover{color:var(--accent);border-color:var(--accent)}
+  h2{font-size:20px;font-weight:normal;color:var(--accent);margin:38px 0 4px}
+  h2 .n{color:var(--faint);font-size:15px;margin-right:8px}
+  .secnote{color:var(--dim);font-size:14.5px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--accent);font-weight:normal}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;margin:0 0 14px}
+  .written{font-size:23px;line-height:1.4}
+  .written sub{font-size:14px;color:var(--warn)}
+  .meta{color:var(--faint);font-size:13px;margin:2px 0 8px}
+  .meta a{color:var(--accent);text-decoration:none}
+  .sung{font-size:17px;margin:6px 0}
+  .sung b{color:var(--accent2);font-weight:normal}
+  .why{color:var(--dim);font-size:14.5px;margin:6px 0 10px}
+  .why b{color:var(--ink);font-weight:normal}
+  .chip{display:inline-block;font-size:11.5px;border-radius:10px;padding:1px 9px;
+    margin-left:8px;vertical-align:2px;color:#fff}
+  .chip.owner{background:var(--owner)} .chip.audio{background:var(--audio)}
+  .chip.open{background:var(--open)}
+  audio{width:100%;height:36px;margin-top:4px}
+  textarea{width:100%;min-height:44px;margin-top:6px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:6px;color:var(--ink);
+    font-family:inherit;font-size:14px;padding:8px 10px;resize:vertical}
+  textarea:focus{outline:1px solid var(--accent)}
+  .tlabel{font-size:12.5px;color:var(--faint);margin-top:10px}
+  .legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    font-size:12.5px;color:var(--dim);margin-top:12px}
+  .legend .chip{margin:0 4px 0 0}
+  .refs{color:var(--dim);font-size:14px}
+  .refs a{color:var(--accent)}
+  .open-box{background:#241414;border:1px solid #4a2c2c;border-radius:10px;padding:14px 18px}
+  .open-box li{margin-bottom:8px;color:var(--dim);font-size:14.5px}
+  .open-box b{color:var(--ink);font-weight:normal}
+  #submitbar{position:fixed;left:0;right:0;bottom:0;background:rgba(24,19,13,.97);
+    border-top:1px solid var(--line);padding:10px 14px;z-index:9}
+  #submitbar .in{max-width:880px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #submitbar .msg{font-size:13px;color:var(--dim);flex:1;min-width:180px}
+  button{background:var(--accent);color:#1a1409;border:none;border-radius:8px;
+    font-size:15px;padding:9px 18px;cursor:pointer;font-family:inherit}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 </style>
 </head>
 <body>
-<main>
-<h1>Title Numbers — How Written Digits Are Sung</h1>
-<p class="lede">Edge-case registry for the Gurbani word-timestamper. In Sri Guru Granth Sahib, titles carry bare
-digits (<span class="gu">ਮਹਲਾ ੫</span>, <span class="gu">ਘਰੁ ੩</span>, <span class="gu">ਛਕੇ ੨</span>…) and the reciter
-sings them as words. Which word — ordinal, cardinal, or nothing at all — depends on the word before the digit.
-Census: <b>3,973 bare digits</b> across all 1,430 Angs. Audio: Bhagat Jaswant Singh Ji's Sehaj Paath.
-“Listener heard” = the IndicConformer model decoding the clip; the owner's ear is the final judge.</p>
+<div class="wrap">
+<header>
+  <h1>Title Digits in Gurbani — <span class="gu">ਅੰਕ ਕਿਵੇਂ ਬੋਲੇ ਜਾਂਦੇ ਹਨ</span></h1>
+  <p class="sub">In the titles of Sri Guru Granth Sahib Ji, numbers are written as bare digits
+  (੧ ੨ ੩ …) but they are never sung as “ikk, do, teen”. Each digit is spoken as a word, and
+  <b>which</b> word — ordinal, cardinal, bent oblique, feminine, or nothing at all — is decided by
+  the grammar of the words around it. This page settles every case: the rule, a real example,
+  the actual audio from Bhagat Ji’s Sehaj Paath, and the verdict.</p>
+  <div class="legend">
+    <span><span class="chip owner">settled</span> owner-verified</span>
+    <span><span class="chip audio">settled</span> heard in the audio</span>
+    <span><span class="chip open">open</span> still to confirm</span>
+  </div>
+</header>
 
-<div class="exportbar">
-  <button class="submitNotes" type="button">Submit my notes</button>
-  <button class="dlNotes" type="button">Download (.md)</button>
-  <span id="noteStatus">Type what is actually said — and why — in the box under any case. Notes save on this device automatically.</span>
+<nav>
+  <a href="#glance">System at a glance</a><a href="#mahalla">ਮਹਲਾ</a>
+  <a href="#oblique">Oblique · ਕੇ / ਕੀ</a><a href="#twice">Said twice</a>
+  <a href="#feminine">Feminine</a><a href="#count">Counting</a>
+  <a href="#ke">The ਕੇ contrast</a><a href="#authors">Other authors</a>
+  <a href="#silent">Never spoken</a><a href="#open">Still open</a><a href="#refs">Sources</a>
+</nav>
+
+<h2 id="glance"><span class="n">§0</span>The system at a glance</h2>
+<p class="secnote">Every one of the 3,973 bare digits in the 1,430 Angs follows one of these rows.
+The deciding question is always: <b>what does the number mean here</b> — a position (which one in a
+sequence), a count (how many), or just a written label?</p>
+<table>
+<tr><th>Construction</th><th>Example</th><th>Sung as</th><th>Why</th></tr>
+<tr><td>ਮਹਲਾ + digit</td><td>ਗਉੜੀ ਮਹਲਾ ੫</td><td>ਮਹਲਾ <b>ਪੰਜਵਾ</b></td><td>Position — which Guru</td></tr>
+<tr><td>Spelled ordinal + digit</td><td>ਮਹਲਾ ਪਹਿਲਾ ੧</td><td>ਪਹਿਲਾ <b>ਪਹਿਲਾ</b></td><td>Said twice</td></tr>
+<tr><td>ਮਹਲੇ + digit (+ ਕੀ)</td><td>ਵਾਰ ਮਹਲੇ ੪ ਕੀ</td><td>ਮਹਲੇ <b>ਚਉਥੇ</b> ਕੀ</td><td>Oblique — “of Mahalla 4”</td></tr>
+<tr><td>ਘਰੁ + digit</td><td>ਘਰੁ ੧</td><td>ਘਰੁ <b>ਪਹਿਲਾ</b></td><td>Position — which ਘਰੁ</td></tr>
+<tr><td>ਘਰੁ + digit + ਕੇ + digit</td><td>ਘਰੁ ੬ ਕੇ ੩</td><td><b>ਛੇਵੇਂ</b> ਕੇ <b>ਤਿੰਨ</b></td><td>Oblique, then a count</td></tr>
+<tr><td>ਗਉੜੀ / ਪੂਰਬੀ + digit</td><td>ਗਉੜੀ ੧੧</td><td><b>ਗਿਆਰਵੀਂ</b></td><td>Feminine ordinal</td></tr>
+<tr><td>Count-word + digit<br><span style="color:var(--faint)">ਛਕਾ ਛਕੇ ਤਿਪਦੇ ਦੁਤੁਕੇ ਪੰਚਪਦੇ ਚਉਪਦੇ ਮਾਲਾ</span></td><td>ਪੰਚਪਦੇ ੯</td><td><b>ਨੌ</b></td><td>Count — how many follow</td></tr>
+<tr><td>Author + ਜੀਉ ਕੇ + digit</td><td>ਕਬੀਰ ਜੀਉ ਕੇ ੭</td><td>ਕੇ <b>ਸੱਤ</b></td><td>Count — spoken</td></tr>
+<tr><td>Spelled oblique + ਕੇ + digit</td><td>ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧</td><td><span style="color:#d98c8c">(silent)</span></td><td>Set label — not spoken</td></tr>
+<tr><td>Subscript digit</td><td>ਮਹਲਾ₅ · ਗਉੜੀ₂</td><td><span style="color:#d98c8c">(silent)</span></td><td>Print marker only</td></tr>
+<tr><td>Verse markers ॥ ੧ ॥</td><td>॥੧॥</td><td><span style="color:#d98c8c">(silent)</span></td><td>Written structure</td></tr>
+<tr><td>ੴ</td><td>ੴ</td><td><b>ਇਕ ਓਅੰਕਾਰ</b></td><td>A symbol, spoken in full</td></tr>
+</table>
+<div class="tlabel">Your grammar notes</div>
+<textarea data-name="1 · Position → ordinal." placeholder="Notes on the position rule…"></textarea>
+<textarea data-name="2 · Count → cardinal." placeholder="Notes on the count rule…"></textarea>
+<textarea data-name="3 · Twice, or not at all." placeholder="Notes on twins and silent digits…"></textarea>
+
+<h2 id="mahalla"><span class="n">§1</span>ਮਹਲਾ — which Guru</h2>
+<p class="secnote">ਮਹਲਾ names the Guru whose bani follows, so its number is a <b>position</b> and takes the
+ordinal (ਕ੍ਰਮਵਾਚਕ): ੧ ਪਹਿਲਾ, ੨ ਦੂਜਾ, ੩ ਤੀਜਾ, ੪ ਚੌਥਾ, ੫ ਪੰਜਵਾ, ੯ ਨਾਵਾਂ. In Sri Guru Granth Sahib Ji only
+these six occur — the bani of the 1st, 2nd, 3rd, 4th, 5th and 9th Gurus. (Sri Dasam Granth names the
+Tenth differently: ਪਾਤਸ਼ਾਹੀ ਦਸਵੀਂ.) The same ordinal serves ਘਰੁ (which musical “house” a shabad is set
+in) and ਮਰਦਾਨਾ.</p>
+<div class="card">
+  <div class="written">ਗਉੜੀ ਮਹਲਾ ੫</div>
+  <div class="meta">Ang 196, line 5 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=196" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਗਉੜੀ ਮਹਲਾ <b>ਪੰਜਵਾ</b> · <i>Gauri Mahalla Panjwa</i></div>
+  <p class="why">ਮਹਲਾ ੫ = the Fifth Guru. The owner’s rule, confirmed on this very line: ੫ after ਮਹਲਾ is
+  <b>ਪੰਜਵਾ</b> (panjwa), never ਪੰਜ.</p>
+  <audio controls preload="none" src="clips/mahala-5.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਗਉੜੀ ਮਹਲਾ ੫" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਸਲੋਕੁ ਮਰਦਾਨਾ ੧</div>
+  <div class="meta">Ang 553, line 9 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=553" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਸਲੋਕੁ ਮਰਦਾਨਾ <b>ਪਹਿਲਾ</b> · <i>Salok Mardana Pehla</i></div>
+  <p class="why">Bhai Mardana Ji’s saloks are numbered by position too — the first Mardana salok set.</p>
+  <audio controls preload="none" src="clips/mardana-1.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਸਲੋਕੁ ਮਰਦਾਨਾ ੧" placeholder="Type your verdict…"></textarea>
 </div>
 
-<h2>The grammar in three rules</h2>
-<div class="rule"><b>1 · Position → ordinal.</b> When the number says <i>which one in a sequence</i> — which Guru
-(ਮਹਲਾ, ਮਃ, ਮਹਲੁ, ਮਹਲੇ), which ਘਰੁ, which section — it is sung as an ordinal: ਪਹਿਲਾ, ਦੂਜਾ, ਤੀਜਾ, ਚੌਥਾ, <b>ਪੰਜਵਾ</b>…
-After ਮਹਲੇ it takes the oblique form (ਚਉਥੇ). Baal Updesh's own lesson titles do the same: ਪਾਠ ਦੂਜਾ, ਪਾਠ ਤੀਜਾ, ਪਾਠ ਪੰਜਵਾਂ.
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="1 · Position → ordinal." placeholder="Type exactly what you hear…"></textarea>
+<h2 id="oblique"><span class="n">§2</span>When the ordinal bends — oblique before ਕੇ / ਕੀ</h2>
+<p class="secnote">ਕੇ and ਕੀ mean “of”. In “the Vaar <b>of</b> Mahalla Four”, the words before them stand in the
+oblique (ਸੰਬੰਧ) form — and the ordinal bends with them: ਮਹਲਾ → ਮਹਲੇ, ਚੌਥਾ → ਚਉਥੇ. The same bend happens to
+ਘਰੁ’s number when ਕੇ follows it.</p>
+<div class="card">
+  <div class="written">ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ</div>
+  <div class="meta">Ang 642, line 1 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=642" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਵਾਰ ਮਹਲੇ <b>ਚਉਥੇ</b> ਕੀ · <i>Vaar Mahalle Chauthe Ki</i></div>
+  <p class="why">The owner’s explanation: this is a ਵਾਰ which <b>belongs to</b> Mahalla Chautha Ji — “the Vaar
+  of Mahalla Chautha” — so ਮਹਲਾ is written in its oblique form ਮਹਲੇ, and the digit is sung with the matching
+  oblique ordinal <b>ਚਉਥੇ</b>.</p>
+  <audio controls preload="none" src="clips/mahale-4.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ" placeholder="Type your verdict…"></textarea>
 </div>
-<div class="rule"><b>2 · Count → cardinal.</b> When the number <i>counts compositions</i> — the tuk-count nouns
-ਛਕਾ/ਛਕੇ, ਤਿਪਦਾ/ਤਿਪਦੇ, ਦੁਪਦਾ, ਇਕਤੁਕਾ/ਇਕਤੁਕੇ, ਦੁਤੁਕੇ, ਚਉਪਦੇ, ਪੰਚਪਦੇ, and ਮਾਲਾ — it is sung as a cardinal:
-ਇੱਕ, ਦੋ, ਤੀਨ, ਚਾਰ… Singular nouns only ever take ੧; plural nouns never take ੧ — the corpus has no exceptions.
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="2 · Count → cardinal." placeholder="Type exactly what you hear…"></textarea>
-</div>
-<div class="rule"><b>3 · Twice, or not at all.</b> A spelled ordinal followed by its digit twin is sung twice
-(ਪਹਿਲਾ ੧ → “ਪਹਿਲਾ ਪਹਿਲਾ”). But a digit after ਕੇ, when the ordinal is already spelled out before ਕੇ
-(ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧), is a set-number that is <i>not sung at all</i>.
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="3 · Twice, or not at all." placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<h2>A · Ordinals — position in a sequence</h2>
-
-<div class="card"><div class="written">ਗਉੜੀ ਮਹਲਾ ੫</div>
-<p class="meta">Ang 196, line 38 · the baseline case</p>
-<p class="sung">Sung: ਮਹਲਾ <b>ਪੰਜਵਾ</b> (panjwa — ordinal, not cardinal ਪੰਜ)<span class="chip owner">owner-verified</span></p>
-<audio controls preload="none" src="clips/mahala-5.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਗਉੜੀ ਮਹਲਾ ੫" placeholder="Type exactly what you hear…"></textarea>
+<div class="card">
+  <div class="written">ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨</div>
+  <div class="meta">Ang 368, line 2 · Ang 369, line 3 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=368" target="_blank" rel="noopener">Reader: Ang 368 →</a> · <a href="https://karamofficial.github.io/gurbani-reader/?ang=369" target="_blank" rel="noopener">Ang 369 →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਘਰੁ <b>ਛੇਵੇਂ</b> ਕੇ <b>ਤਿੰਨ</b> · ਘਰੁ <b>ਸੋਲ੍ਹਵੇਂ</b> ਕੇ <b>ਦੋ</b> · <i>Gharu Chheven Ke Tinn · Gharu Solhven Ke Do</i></div>
+  <p class="why">Two different jobs in one title, in the owner’s words: the ਘਰੁ number before ਕੇ bends oblique
+  (<b>ਛੇਵੇਂ</b>, <b>ਸੋਲ੍ਹਵੇਂ</b>), and the number after ਕੇ is a <b>count</b> — how many shabads stand in that
+  ਘਰੁ — so it is a plain cardinal: <b>ਤਿੰਨ</b>, <b>ਦੋ</b>.</p>
+  <audio controls preload="none" src="clips/ghar-ke-3.mp3?v=3"></audio>
+  <audio controls preload="none" src="clips/ghar-ke-2.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧</div>
-<p class="meta">Ang 14, line 2 · spelled ordinal + digit twin</p>
-<p class="sung">Sung: “ਮਹਲਾ <b>ਪਹਿਲਾ ਪਹਿਲਾ</b>” — the twin digit repeats the ordinal<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="twice"><span class="n">§3</span>Said twice — spelled word and digit together</h2>
+<p class="secnote">Sometimes the title spells the ordinal out <b>and</b> prints the digit after it. Both are
+sung — the word is simply said twice.</p>
+<div class="card">
+  <div class="written">ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧</div>
+  <div class="meta">Ang 14, line 2 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=14" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਮਹਲਾ ਪਹਿਲਾ <b>ਪਹਿਲਾ</b> ਘਰੁ <b>ਪਹਿਲਾ</b> · <i>Mahalla Pehla Pehla, Gharu Pehla</i></div>
+  <p class="why">Listen: “ਪਹਿਲਾ” comes twice for ਮਹਲਾ, and ਘਰੁ ੧ is sung ਪਹਿਲਾ as well. (The clip now runs to
+  the end of ਘਰੁ ਪਹਿਲਾ.)</p>
+  <audio controls preload="none" src="clips/twin-mahala-pahila.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਰਾਗੁ ਸਿਰੀਰਾਗੁ ਮਹਲਾ ਪਹਿਲਾ ੧ ਘਰੁ ੧" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਸਲੋਕੁ ਮਰਦਾਨਾ ੧</div>
-<p class="meta">Ang 553, line 9</p>
-<p class="sung">Sung: ਮਰਦਾਨਾ <b>ਪਹਿਲਾ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mardana-1.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਸਲੋਕੁ ਮਰਦਾਨਾ ੧" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="feminine"><span class="n">§4</span>Feminine agreement — ਗਉੜੀ</h2>
+<p class="secnote">An ordinal agrees with the gender (ਲਿੰਗ) of its noun. ਗਉੜੀ is feminine, so when a section of
+Gauri is numbered, the ordinal takes its feminine form: the -ਵਾਂ (kanna) of the masculine becomes -ਵੀਂ
+(bihari) — the standard Punjabi rule (ਪੰਜਵਾਂ → ਪੰਜਵੀਂ, ਗਿਆਰਵਾਂ → ਗਿਆਰਵੀਂ).</p>
+<div class="card">
+  <div class="written">ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨</div>
+  <div class="meta">Ang 338, lines 1 and 3 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=338" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਗਉੜੀ <b>ਗਿਆਰਵੀਂ</b> · ਗਉੜੀ <b>ਬਾਰਵੀਂ</b> · <i>Gauri Gyaarvin · Gauri Baarvin</i></div>
+  <p class="why">The owner’s verdict: “These are female because Gauri is feminine — Gauri Gyaarvin, Gauri
+  Baarvin.” The same holds for ਪੂਰਬੀ (Gauri Purbi), the only other feminine name that takes a number.</p>
+  <audio controls preload="none" src="clips/gauri-11.mp3?v=3"></audio>
+  <audio controls preload="none" src="clips/gauri-12.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ</div>
-<p class="meta">Ang 642, line 15 · digit straight after ਮਹਲੇ</p>
-<p class="sung">Sung: ਮਹਲੇ <b>ਚਉਥੇ</b> — oblique ordinal after oblique ਮਹਲੇ<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mahale-4.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਰਾਗੁ ਸੋਰਠਿ ਵਾਰ ਮਹਲੇ ੪ ਕੀ" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="count"><span class="n">§5</span>Counting the compositions — cardinals</h2>
+<p class="secnote">Some title words name a <b>shape</b> of composition — ਤਿਪਦੇ (three-pada), ਦੁਤੁਕੇ (two-tuk),
+ਪੰਚਪਦੇ (five-pada), ਚਉਪਦੇ (four-pada), ਛਕਾ (a six-stanza set), ਮਾਲਾ (a “garland” section). The digit after
+them is a <b>count</b> (ਗਿਣਤੀ): it tells you how many compositions of that shape follow — so it is sung as a
+plain cardinal: ਇੱਕ ਦੋ ਤੀਨ ਚਾਰ ਪੰਜ … Cardinals do not change for gender. The owner’s number-agreement rule:
+the singular ਛਕਾ only ever takes ੧ (ਇੱਕ); the plural ਛਕੇ takes ਦੋ, ਤੀਨ, …</p>
+<div class="card">
+  <div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫</div>
+  <div class="meta">Ang 479, line 14 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=479" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਪੰਚਪਦੇ <b>ਨੌ</b> ਦੁਤੁਕੇ <b>ਪੰਜ</b> · <i>Panchpade Nau, Dutuke Panj</i></div>
+  <p class="why">The owner’s explanation: “Panchpade 9 means there will be a total of 9 panchpadas in the
+  following text — and Dutuke Panj means the same thing.” Both digits are counts.</p>
+  <audio controls preload="none" src="clips/panchpade-9.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨</div>
+  <div class="meta">Ang 377, line 10 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=377" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਤਿਪਦੇ <b>ਦੋ</b> · <i>Tippade Do</i></div>
+  <p class="why">Same count rule: two ਤਿਪਦੇ follow.</p>
+  <audio controls preload="none" src="clips/tippade-2.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧</div>
+  <div class="meta">Ang 481, line 44 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=481" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਤਿਪਦੇ <b>ਅੱਠ</b> ਦੁਤੁਕੇ <b>ਸੱਤ</b> ਇਕਤੁਕਾ <b>ਇੱਕ</b> · <i>Tippade Ath, Dutuke Satt, Iktuka Ikk</i></div>
+  <p class="why">Three counts in one title, all cardinals. Note ਇਕਤੁਕਾ is singular — and takes only ਇੱਕ.</p>
+  <audio controls preload="none" src="clips/kabir-mix.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯</div>
+  <div class="meta">Ang 390, line 13 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=390" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਦੁਤੁਕੇ <b>ਨੌ</b> · <i>Dutuke Nau</i></div>
+  <p class="why">Same count rule.</p>
+  <audio controls preload="none" src="clips/dutke-9.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪</div>
+  <div class="meta">Ang 323, line 1 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=323" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਚਉਪਦੇ <b>ਚੌਦਾਂ</b> · <i>Chaupade Chaudan</i></div>
+  <p class="why">A count above nine works the same way: fourteen chaupade follow.</p>
+  <audio controls preload="none" src="clips/chaupade-14.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਗਉੜੀ ਮਾਲਾ ੫</div>
+  <div class="meta">Ang 216, line 9 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=216" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਮਾਲਾ <b>ਪੰਜ</b> · <i>Mala Panj</i></div>
+  <p class="why">ਮਾਲਾ (the “garland” grouping) counts too — five here, so <b>ਪੰਜ</b>, the cardinal, not ਪੰਜਵਾ.</p>
+  <audio controls preload="none" src="clips/mala-5.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਗਉੜੀ ਮਾਲਾ ੫" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">…॥੮॥੬॥ ਛਕਾ ੧ &nbsp;·&nbsp; …॥੨॥੧੨॥ ਛਕੇ ੨</div>
+  <div class="meta">Ang 1311, line 29 · Ang 530, line 30 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=1311" target="_blank" rel="noopener">Reader: Ang 1311 →</a> · <a href="https://karamofficial.github.io/gurbani-reader/?ang=530" target="_blank" rel="noopener">Ang 530 →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਛਕਾ <b>ਇੱਕ</b> · ਛਕੇ <b>ਦੋ</b> · <i>Chhaka Ikk · Chhake Do</i></div>
+  <p class="why">These tags sit at the <b>end</b> of a shabad and label its set. Singular ਛਕਾ → ਇੱਕ only;
+  plural ਛਕੇ → ਦੋ, ਤੀਨ … — the owner’s singular/plural rule.</p>
+  <audio controls preload="none" src="clips/chhaka-1.mp3?v=3"></audio>
+  <audio controls preload="none" src="clips/chhake-2.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="…॥੮॥੬॥ ਛਕਾ ੧  ·  …॥੨॥੧੨॥ ਛਕੇ ੨" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩</div>
-<p class="meta">Ang 1333, line 31 · the ੫ is a subscript marker on ਮਹਲਾ; the bare ੩ is the shabad number</p>
-<p class="sung">Sung: ਮਹਲਾ ਪੰਜਵਾ <b>ਤੀਜਾ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="ke"><span class="n">§6</span>The ਕੇ contrast — when a count after ਕੇ is spoken, and when it is not</h2>
+<p class="secnote">The subtlest pair on this page. Both titles end in ਕੇ + digit. In the Savaiye the digit is
+<b>silent</b>; in Kabir Ji’s Vaar it is <b>spoken</b>. The difference: in the Savaiye, the ordinal before ਕੇ is
+already spelled out (ਪਹਿਲੇ “of the first”), so the digit only labels the set on the page. In the Vaar, no
+ordinal is spelled — the digit carries the count itself (the Vaar of Kabir Ji has seven), so it is sung as a
+cardinal.</p>
+<div class="card">
+  <div class="written">ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭</div>
+  <div class="meta">Ang 344, line 27 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=344" target="_blank" rel="noopener">Open in Reader →</a><span class="chip owner">settled</span></div>
+  <div class="sung">Sung: ਕਬੀਰ ਜੀਉ ਕੇ <b>ਸੱਤ</b> · <i>Kabir Jio Ke Satt</i></div>
+  <p class="why">The owner caught this one: “It is sung, you missed it — Kabir Jio Ke <b>Satt</b>.” Re-checked:
+  ਸੱਤ is clearly there, just before the next line begins. The clip now includes the start of the following
+  line so the count is easy to hear.</p>
+  <audio controls preload="none" src="clips/vaar-ke-7.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫</div>
+  <div class="meta">Ang 1389, line 14 · Ang 1406, line 39 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=1389" target="_blank" rel="noopener">Reader: Ang 1389 →</a> · <a href="https://karamofficial.github.io/gurbani-reader/?ang=1406" target="_blank" rel="noopener">Ang 1406 →</a><span class="chip audio">settled</span></div>
+  <div class="sung">Sung: ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ <span style="color:#d98c8c">(੧ not spoken)</span> · <i>Savaiye Mahalle Pehle Ke — then the next line begins</i></div>
+  <p class="why">After ਕੇ, the recitation goes straight into the next line (ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ …) — no ਪਹਿਲਾ, no
+  ਪੰਜਵਾ. The spelled oblique ordinal already said everything; the digit is a written set-number. Both clips
+  now include the following line, so the silence can be judged directly. (Owner re-checking.)</p>
+  <audio controls preload="none" src="clips/savaiye-ke-1.mp3?v=3"></audio>
+  <audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਮਾਰੂ ਸੋਲਹੇ ੩</div>
-<p class="meta">Ang 1052, line 16 · the only ਸੋਲਹੇ + digit in the Granth</p>
-<p class="sung">Listener hears <b>ਤੀਜਾ</b> (ordinal) twice — the third Solhe set, a position, not a count.
-Note: ਸੋਲਹੇ can never take ੧ here — “ਸੋਲਹਾ ਇੱਕ” is never seen.<span class="chip open">ear-check pending</span></p>
-<audio controls preload="none" src="clips/solhe-3.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਮਾਰੂ ਸੋਲਹੇ ੩" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="authors"><span class="n">§7</span>Other authors and forms</h2>
+<div class="card">
+  <div class="written">ਮਾਰੂ ਸੋਲਹੇ ੩</div>
+  <div class="meta">Ang 1052, line 1 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=1052" target="_blank" rel="noopener">Open in Reader →</a><span class="chip audio">settled</span></div>
+  <div class="sung">Sung: ਮਾਰੂ ਸੋਲਹੇ <b>ਤੀਜਾ</b> · <i>Maru Solhe Teeja</i></div>
+  <p class="why">ਸੋਲਹੇ are sixteen-line compositions. The owner: ਸੋਲਹੇ will never take ਇੱਕ (“never saw Solha
+  Ikk”) — and the one ਸੋਲਹੇ + digit in the whole Granth is this ੩, heard as <b>ਤੀਜਾ</b>. The Maru Solhe are
+  Mahalla Teeja’s bani, so ਤੀਜਾ most likely names the Guru (a position, like ਮਹਲਾ) — being verified against
+  Baal Updesh and the Vishraam Pothi; see §9.</p>
+  <audio controls preload="none" src="clips/solhe-3.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਮਾਰੂ ਸੋਲਹੇ ੩" placeholder="Type your verdict…"></textarea>
 </div>
 
-<div class="card"><div class="written">ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨</div>
-<p class="meta">Ang 338, lines 6 &amp; 21 · raag section numbers above ੯</p>
-<p class="sung">Listener leans ordinal: <b>ਗਿਆਰਵਾਂ / ਬਾਰਵਾਂ</b><span class="chip open">ear-check pending</span></p>
-<audio controls preload="none" src="clips/gauri-11.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/gauri-12.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਰਾਗੁ ਗਉੜੀ ੧੧ · ਗਉੜੀ ੧੨" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="silent"><span class="n">§8</span>Never spoken — subscripts, markers, and the ਪ੍ਰਭਾਤੀ case</h2>
+<p class="secnote">Three kinds of written numbers are <b>never</b> sung. (1) <b>Subscript digits</b> — the small
+digits printed under a word, like ਗਉੜੀ<sub>੨</sub>, ਗਉੜੀ<sub>੩</sub>, ਪੰਚਪਦੇ<sub>੨</sub>, ਮਾਝ<sub>੧</sub> (38 in the
+Granth): pure print markers. The owner’s rule: <b>subscript numbers are never spoken</b>. (2) The
+<b>verse markers</b> ॥੧॥, ॥੨॥ … (18,331 of them) — written structure only. (3) A digit that merely repeats a
+spelled oblique ordinal before ਕੇ (§6).</p>
+<div class="card">
+  <div class="written">ਪ੍ਰਭਾਤੀ ਮਹਲਾ<sub>੫</sub> ੩</div>
+  <div class="meta">Ang 1333, line 31 · <a href="https://karamofficial.github.io/gurbani-reader/?ang=1333" target="_blank" rel="noopener">Open in Reader →</a><span class="chip open">open</span></div>
+  <div class="sung">Sung: ਪ੍ਰਭਾਤੀ ਮਹਲਾ <b>ਤੀਜਾ</b> — the subscript ੫ contributes <span style="color:#d98c8c">nothing</span> · <i>Prabhati Mahalla Teeja</i></div>
+  <p class="why">The worked example of the subscript rule. This page first claimed “ਮਹਲਾ ਪੰਜਵਾ ਤੀਜਾ” — wrong:
+  the ੫ here is a <b>subscript</b> (written small, under ਮਹਲਾ, as shown above), and subscript numbers are
+  never spoken. The audio agrees — three separate listens hear no ਪੰਜਵਾ at all. What <b>is</b> heard, after
+  ਮਹਲਾ, is ਤੀਜਾ — the separate ੩ is an ordinary digit, not a subscript, and it is sung as an ordinal.
+  The owner’s final ear call on that ਤੀਜਾ is still open (§9).</p>
+  <audio controls preload="none" src="clips/prabhati-mahala5-3.mp3?v=3"></audio>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ਪ੍ਰਭਾਤੀ ਮਹਲਾ₅ ੩" placeholder="Type your verdict…"></textarea>
+</div>
+<div class="card">
+  <div class="written">ੴ</div>
+  <div class="meta">568 occurrences across the Granth<span class="chip audio">settled</span></div>
+  <div class="sung">Sung: <b>ਇਕ ਓਅੰਕਾਰ</b> · <i>Ik Oankar</i></div>
+  <p class="why">Not a digit at all in speech: the symbol ੴ is always recited in full, as two words.</p>
+  <div class="tlabel">Your verdict — what is actually said here, and why:</div>
+  <textarea data-name="ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ (the symbol ੴ)" placeholder="Type your verdict…"></textarea>
 </div>
 
-<h2>B · Cardinals — counting compositions</h2>
-
-<div class="card"><div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫</div>
-<p class="meta">Ang 479, line 7</p>
-<p class="sung">Sung: ਪੰਚਪਦੇ <b>ਨੌ</b> — cardinal, heard clearly<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/panchpade-9.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਪੰਚਪਦੇ ੯ ਦੁਤੁਕੇ ੫" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="open"><span class="n">§9</span>Still open</h2>
+<div class="open-box">
+<ul>
+  <li><b>ਮਾਰੂ ਸੋਲਹੇ ੩ — the meaning of ਤੀਜਾ.</b> The sound is settled (ਤੀਜਾ). What remains is the why:
+  the Maru Solhe are Mahalla 3’s bani, so ਤੀਜਾ most likely names the Guru — to be verified from
+  Baal Updesh and the Vishraam Pothi.</li>
+  <li><b>ਪ੍ਰਭਾਤੀ ਮਹਲਾ<sub>੫</sub> ੩ — the final ear call on ਤੀਜਾ.</b> The subscript ੫ is settled (never
+  spoken; no ਪੰਜਵਾ in the audio). The separate ੩ is heard as ਤੀਜਾ by the listener; the owner’s ear
+  has the last word.</li>
+</ul>
 </div>
 
-<div class="card"><div class="written">ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨</div>
-<p class="meta">Ang 377, line 25 · (ਤਿਪਦਾ singular takes ਇੱਕ; ਤਿਪਦੇ plural takes ਦੋ/ਤੀਨ/ਚਾਰ)</p>
-<p class="sung">Sung: ਤਿਪਦੇ <b>ਦੋ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/tippade-2.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੫ ਤਿਪਦੇ ੨" placeholder="Type exactly what you hear…"></textarea>
+<h2 id="refs"><span class="n">§10</span>Sources and method</h2>
+<div class="refs">
+<p><b>Written text and audio.</b> The written forms are those of the <i>Shudh Ucharan, Arth Paath Vishraam
+Pothi</i> of Sri Guru Granth Sahib Ji (Bhagat Jaswant Singh Ji, Sri Damdami Taksal, 2015), published by
+<a href="https://www.gursevak.com" target="_blank" rel="noopener">Gursevak</a> — the same source as the
+Sehaj Paath audio every clip on this page is cut from, so writing and recitation are compared within one
+tradition.</p>
+<p><b>Grammar.</b> Bhagat Ji’s <i>Baal Updesh</i> (Gursevak’s pronunciation primer —
+<a href="https://dn790001.ca.archive.org/0/items/BaalUpdesh/BaalUpdesh.pdf" target="_blank" rel="noopener">full PDF</a>)
+teaches the same ordinal system in its own lesson titles (ਪਾਠ ਦੂਜਾ, ਪਾਠ ਤੀਜਾ, ਪਾਠ ਪੰਜਵਾਂ). Standard Punjabi
+grammar (Wikibooks, <i>Punjabi: Numbers</i>) states the two rules used above: ordinals from 5 on are the
+cardinal + ਵਾਂ (ਪੰਜਵਾਂ, ਗਿਆਰਵਾਂ…), and the feminine replaces the kanna of -ਵਾਂ with bihari (ਪੰਜਵੀਂ, ਗਿਆਰਵੀਂ…).
+The classical 9th is ਨਾਵਾਂ (modern spelling ਨੌਂਵਾਂ also exists).</p>
+<p><b>Method.</b> Every bare digit in all 1,430 Angs was counted (3,973), grouped by the word before it, and
+each distinct construction was checked against the Sehaj Paath audio. Verdicts marked “owner-verified” are
+Karam’s, given 2026-11-27; his ear is the final judge. These settled rules now drive the word-timestamp
+pipeline for the Checker and Reader.</p>
+<p>Notes typed in the boxes save automatically on this device. <b>Submit verdicts</b> sends them — each one
+together with the full text of its case, so nothing loses context — as a GitHub issue on this page’s repo,
+where they are read and folded back into the rules.</p>
+</div>
 </div>
 
-<div class="card"><div class="written">ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧</div>
-<p class="meta">Ang 481, line 44 · three count nouns in one title</p>
-<p class="sung">Sung: ਤਿਪਦੇ <b>ਅੱਠ</b> · ਦੁਤੁਕੇ <b>ਸੱਤ</b> · ਇਕਤੁਕਾ <b>ਇੱਕ</b> — all cardinals<span class="chip heard">heard in audio (ਅੱਠ)</span></p>
-<audio controls preload="none" src="clips/kabir-mix.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਆਸਾ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਤਿਪਦੇ ੮ ਦੁਤੁਕੇ ੭ ਇਕਤੁਕਾ ੧" placeholder="Type exactly what you hear…"></textarea>
-</div>
+<div id="submitbar"><div class="in">
+  <span class="msg" id="sbmsg">Notes save automatically as you type.</span>
+  <button class="ghost" id="dlbtn">Download .md</button>
+  <button class="ghost" id="cpbtn">Copy</button>
+  <button id="smbtn">Submit verdicts</button>
+</div></div>
 
-<div class="card"><div class="written">ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯</div>
-<p class="meta">Ang 390, line 35</p>
-<p class="sung">Sung: ਦੁਤੁਕੇ <b>ਨੌ</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/dutke-9.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੫ ਦੁਤੁਕੇ ੯" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<div class="card"><div class="written">ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪</div>
-<p class="meta">Ang 323, line 30 · the number counts the chaupade themselves</p>
-<p class="sung">Sung: ਚਉਪਦੇ <b>ਚੌਦਾਂ</b> (cardinal 14)<span class="chip heard">listener-leaning</span></p>
-<audio controls preload="none" src="clips/chaupade-14.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਗਉੜੀ ਗੁਆਰੇਰੀ ਸ੍ਰੀ ਕਬੀਰ ਜੀਉ ਕੇ ਚਉਪਦੇ ੧੪" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<div class="card"><div class="written">ਗਉੜੀ ਮਾਲਾ ੫</div>
-<p class="meta">Ang 216, line 17</p>
-<p class="sung">Sung: ਮਾਲਾ <b>ਪੰਜ</b> — cardinal, not ਪੰਜਵਾ<span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/mala-5.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਗਉੜੀ ਮਾਲਾ ੫" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<div class="card"><div class="written">…॥੮॥੬॥ ਛਕਾ ੧ &nbsp;·&nbsp; …॥੨॥੧੨॥ ਛਕੇ ੨</div>
-<p class="meta">Ang 1311, line 29 · Ang 530, line 30 · line-end tags, spoken fast — the owner's rule governs:
-ਛਕਾ (singular) = <b>ਇੱਕ</b>, ਛਕੇ (plural) = <b>ਦੋ</b></p>
-<p class="sung">Sung: ਛਕਾ <b>ਇੱਕ</b> · ਛਕੇ <b>ਦੋ</b><span class="chip owner">owner rule</span></p>
-<audio controls preload="none" src="clips/chhaka-1.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/chhake-2.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="…॥੮॥੬॥ ਛਕਾ ੧ &nbsp;·&nbsp; …॥੨॥੧੨॥ ਛਕੇ ੨" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<h2>C · Not sung — set-numbers after ਕੇ</h2>
-
-<div class="card"><div class="written">ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫</div>
-<p class="meta">Ang 1389, line 14 · Ang 1406, line 27 · the ordinal is already spelled before ਕੇ</p>
-<p class="sung">Sung: “…ਪਹਿਲੇ ਕੇ” / “…ਪੰਜਵੇ ਕੇ” — <b>nothing follows ਕੇ</b>; the digit is a written set-number only<span class="chip heard">heard in audio ×2</span></p>
-<audio controls preload="none" src="clips/savaiye-ke-1.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/savaiye-ke-5.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧ · ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<div class="card"><div class="written">ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭</div>
-<p class="meta">Ang 344, line 27</p>
-<p class="sung">Sung: “…ਕਬੀਰ ਜੀਉ ਕੇ” — <b>the ੭ is not sung</b><span class="chip heard">heard in audio</span></p>
-<audio controls preload="none" src="clips/vaar-ke-7.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਰਾਗੁ ਗਉੜੀ ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<h2>D · Still open</h2>
-
-<div class="card"><div class="written">ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨</div>
-<p class="meta">Ang 368, line 2 · Ang 369, line 24 · here ਕੇ follows a digit, so the trailing number is the
-shabad's own number — the pipeline treats it as an ordinal (ਤੀਜਾ / ਦੂਜਾ) meanwhile</p>
-<p class="sung">Listener output is garbled on both; a number-like sound does follow ਕੇ in Ang 368<span class="chip open">ear-check needed</span></p>
-<audio controls preload="none" src="clips/ghar-ke-3.mp3?v=2"></audio>
-<audio controls preload="none" src="clips/ghar-ke-2.mp3?v=2"></audio>
-<span class="notelabel">Your verdict — what is actually said here, and why:</span>
-<textarea class="note" data-name="ਆਸਾ ਮਹਲਾ ੪ ਘਰੁ ੬ ਕੇ ੩ · ਘਰੁ ੧੬ ਕੇ ੨" placeholder="Type exactly what you hear…"></textarea>
-</div>
-
-<footer>
-Method: every bare digit in the SGGS text (3,973) was classified by the word before it; each class was then
-checked against Bhagat Jaswant Singh Ji's Sehaj Paath audio by cutting the title clip and decoding it with the
-same IndicConformer listener the timestamper uses. Grammar reference: Baal Updesh (Bhagat Jaswant Singh Ji,
-Gursevak) for ਉਚਾਰਨ and number usage. The timestamper's <i>fa_map.py</i> implements exactly these rules
-(<i>spoken_form()</i>). Related written-form cases handled by the same pipeline: ੴ sung as “ਇਕ ਓਅੰਕਾਰ” (568×),
-verse markers ॥੧॥…॥੨੦॥ never sung (18,331×), subscript digits (ਗਉੜੀ₂) never sung (38×).
-Started 2026-11-27 · will grow into its own project.
-</footer>
-</main>
-<div class="submitbar">
-  <button class="submitNotes" type="button">Submit my notes</button>
-  <span>Writes are saved on this device. Submit files them into the project repo — I read them from there.</span>
-</div>
 <script>
-(function () {
-  var KEY = 'ecnote:';
-  var areas = Array.prototype.slice.call(document.querySelectorAll('textarea.note'));
-  var status = document.getElementById('noteStatus');
-  function setStatus(msg) { if (status) status.textContent = msg; }
-  areas.forEach(function (ta) {
-    ta.value = localStorage.getItem(KEY + ta.dataset.name) || '';
-    ta.addEventListener('input', function () {
-      localStorage.setItem(KEY + ta.dataset.name, ta.value);
-      setStatus('Saved on this device.');
-    });
+var KEY = 'ecnote:';
+function notes(){ return Array.prototype.slice.call(document.querySelectorAll('textarea[data-name]')); }
+notes().forEach(function(t){
+  var k = KEY + t.getAttribute('data-name');
+  try{ var v = localStorage.getItem(k); if(v) t.value = v; }catch(e){}
+  t.addEventListener('input', function(){ try{ localStorage.setItem(k, t.value); }catch(e){} });
+});
+function pageText(el){
+  var c = el.closest('.card') || el.parentElement;
+  return (c.innerText || '').replace(/\s+\n/g,'\n').replace(/Your verdict[\s\S]*$/,'').trim();
+}
+function collect(){
+  var out = [];
+  notes().forEach(function(t){
+    var v = t.value.trim(); if(!v) return;
+    out.push({name: t.getAttribute('data-name'), page: pageText(t), verdict: v});
   });
-  function collect() {
-    var out = [];
-    areas.forEach(function (ta) {
-      var v = (ta.value || '').trim();
-      if (!v) return;
-      var box = ta.closest('.card, .rule');
-      var pageText = '';
-      if (box) {
-        var clone = box.cloneNode(true);
-        clone.querySelectorAll('textarea, .notelabel, audio').forEach(function (el) { el.remove(); });
-        pageText = clone.textContent.replace(/\s+/g, ' ').trim();
-      }
-      out.push('## ' + ta.dataset.name + '\n[What the page says] ' + pageText + '\n[My verdict] ' + v);
-    });
-    return out.join('\n\n');
-  }
-  function payload() {
-    var verdicts = [];
-    areas.forEach(function (ta) {
-      var v = (ta.value || '').trim();
-      if (!v) return;
-      var box = ta.closest('.card, .rule');
-      var pageText = '';
-      if (box) {
-        var clone = box.cloneNode(true);
-        clone.querySelectorAll('textarea, .notelabel, audio').forEach(function (el) { el.remove(); });
-        pageText = clone.textContent.replace(/\s+/g, ' ').trim();
-      }
-      verdicts.push({ 'case': ta.dataset.name, 'page_says': pageText, 'verdict': v });
-    });
-    return { 'submitted_from': 'gurbani-edge-cases page', 'verdicts': verdicts };
-  }
-  function submit() {
-    var p = payload();
-    if (!p.verdicts.length) { setStatus('Nothing to submit yet — type your verdict in any box first.'); return; }
-    var readable = p.verdicts.map(function (x) {
-      return '## ' + x['case'] + '\n[What the page says] ' + x.page_says + '\n[My verdict] ' + x.verdict;
-    }).join('\n\n');
-    var body = readable + '\n\n---\n```json\n' + JSON.stringify(p, null, 2) + '\n```';
-    var url = 'https://github.com/KaramOfficial/gurbani-edge-cases/issues/new?title=' +
-      encodeURIComponent('Edge-case verdicts') + '&body=' + encodeURIComponent(body);
-    if (url.length > 7000) {
-      setStatus('Too long for the GitHub route — use Download (.md) and send me the file.');
-      return;
-    }
-    window.open(url, '_blank');
-    setStatus('Opening GitHub — tap "Submit new issue" there, and I will read your verdicts straight from the repo.');
-  }
-  function download() {
-    var text = collect();
-    if (!text) { setStatus('Nothing to download yet — type your verdict in any box first.'); return; }
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['# Title-number edge cases — my notes\n\n' + text], { type: 'text/markdown' }));
-    a.download = 'edge-case-notes.md'; a.click(); URL.revokeObjectURL(a.href);
-    setStatus('Notes downloaded.');
-  }
-  document.querySelectorAll('.submitNotes').forEach(function (b) { b.addEventListener('click', submit); });
-  document.querySelectorAll('.dlNotes').forEach(function (b) { b.addEventListener('click', download); });
-})();
+  return out;
+}
+function asText(items){
+  var s = '# Gurbani title-digit verdicts\nSubmitted from the edge-cases page.\n';
+  items.forEach(function(it){
+    s += '\n## ' + it.name + '\n[What the page says]\n' + it.page + '\n[My verdict]\n' + it.verdict + '\n';
+  });
+  return s;
+}
+function asJson(items){
+  return JSON.stringify({submitted_from:'gurbani-edge-cases page',
+    verdicts: items.map(function(it){ return {case: it.name, page_says: it.page, verdict: it.verdict}; })}, null, 2);
+}
+function payload(items){ return asText(items) + '\n---\n```json\n' + asJson(items) + '\n```\n'; }
+function msg(t){ document.getElementById('sbmsg').textContent = t; }
+document.getElementById('smbtn').addEventListener('click', function(){
+  var items = collect();
+  if(!items.length){ msg('Type at least one verdict first — the boxes are above each case.'); return; }
+  var body = payload(items);
+  var url = 'https://github.com/KaramOfficial/gurbani-edge-cases/issues/new?title=' +
+    encodeURIComponent('Owner verdicts (' + items.length + ')') + '&body=' + encodeURIComponent(body);
+  if(url.length > 7000){ msg('Too much text for the link — use Download .md and attach it to a new issue instead.'); return; }
+  msg('Opening GitHub with ' + items.length + ' verdict(s) filled in — one tap on “Submit new issue” there sends them.');
+  window.open(url, '_blank');
+});
+document.getElementById('cpbtn').addEventListener('click', function(){
+  var items = collect();
+  if(!items.length){ msg('Nothing to copy yet — type a verdict first.'); return; }
+  var txt = payload(items);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ msg('Copied — ' + items.length + ' verdict(s), each with its full case text.'); },
+      function(){ msg('Copy was blocked by the browser — use Download .md instead.'); });
+  } else { msg('Copy is not available here — use Download .md instead.'); }
+});
+document.getElementById('dlbtn').addEventListener('click', function(){
+  var items = collect();
+  if(!items.length){ msg('Nothing to download yet — type a verdict first.'); return; }
+  var blob = new Blob([payload(items)], {type:'text/markdown'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'gurbani-verdicts.md'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  msg('Downloaded — ' + items.length + ' verdict(s) with full case text.');
+});
 </script>
 </body>
 </html>

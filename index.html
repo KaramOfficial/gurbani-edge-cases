@@ -176,10 +176,10 @@ Started 2026-11-27 · will grow into its own project.
 (function () {
   var KEY = 'ecnote:';
   function caseName(card) {
-    var w = card.querySelector('.written');
+    var w = card.querySelector('.written') || card.querySelector('b');
     return w ? w.textContent.trim() : 'case';
   }
-  document.querySelectorAll('.card').forEach(function (card) {
+  document.querySelectorAll('.card, .rule').forEach(function (card) {
     var name = caseName(card);
     var label = document.createElement('span');
     label.className = 'notelabel';
@@ -197,7 +197,7 @@ Started 2026-11-27 · will grow into its own project.
   });
   function collect() {
     var out = [];
-    document.querySelectorAll('.card').forEach(function (card) {
+    document.querySelectorAll('.card, .rule').forEach(function (card) {
       var name = caseName(card);
       var v = (localStorage.getItem(KEY + name) || '').trim();
       if (v) out.push('## ' + name + '\n' + v);
